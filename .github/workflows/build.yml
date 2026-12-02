@@ -11,7 +11,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Configurer
-        run: cmake -B build -G "Visual Studio 17 2022" -A x64
+        run: cmake -B build -A x64
       - name: Compiler
         run: cmake --build build --config Release --target Limaille_VST3 Limaille_Standalone
       - uses: actions/upload-artifact@v4

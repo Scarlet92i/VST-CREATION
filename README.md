@@ -53,10 +53,10 @@ Les démos sont générées par le moteur lui-même, sans le plugin (`tools/rend
 
 ## Compiler sous Windows
 
-Prérequis : **Visual Studio 2022** (charge de travail « Développement Desktop en C++ ») et **CMake 3.22+**. JUCE 8 est téléchargé automatiquement.
+Prérequis : **Visual Studio 2022 ou plus récent** (charge de travail « Développement Desktop en C++ ») et **CMake 3.22+**. JUCE 8 est téléchargé automatiquement.
 
 ```bat
-cmake -B build -G "Visual Studio 17 2022" -A x64
+cmake -B build -A x64
 cmake --build build --config Release --target Limaille_VST3
 ```
 
