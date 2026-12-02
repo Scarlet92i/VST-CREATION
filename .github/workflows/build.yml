@@ -1,0 +1,39 @@
+name: Compilation
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Configurer
+        run: cmake -B build -A x64
+      - name: Compiler
+        run: cmake --build build --config Release --target Limaille_VST3 Limaille_Standalone
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Limaille-Windows-VST3
+          path: |
+            build/Limaille_artefacts/Release/VST3/Limaille.vst3
+            build/Limaille_artefacts/Release/Standalone/Limaille.exe
+
+  # Mac : seulement à la demande (bouton « Run workflow »), les minutes macOS coûtent 10x plus sur un dépôt privé.
+  macos:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Configurer
+        run: cmake -B build -G Xcode
+      - name: Compiler
+        run: cmake --build build --config Release --target Limaille_VST3 Limaille_AU
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Limaille-macOS
+          path: |
+            build/Limaille_artefacts/Release/VST3/Limaille.vst3
+            build/Limaille_artefacts/Release/AU/Limaille.component
