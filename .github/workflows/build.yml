@@ -21,7 +21,9 @@ jobs:
             build/Limaille_artefacts/Release/VST3/Limaille.vst3
             build/Limaille_artefacts/Release/Standalone/Limaille.exe
 
+  # Mac : seulement à la demande (bouton « Run workflow »), les minutes macOS coûtent 10x plus sur un dépôt privé.
   macos:
+    if: github.event_name == 'workflow_dispatch'
     runs-on: macos-latest
     steps:
       - uses: actions/checkout@v4
