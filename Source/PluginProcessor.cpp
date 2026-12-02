@@ -1,6 +1,7 @@
 #include "PluginProcessor.h"
 #include "PluginEditor.h"
 #include "dsp/Presets.h"
+#include "Noms.h"
 
 using namespace limaille;
 
@@ -11,16 +12,17 @@ juce::AudioProcessorValueTreeState::ParameterLayout LimailleProcessor::createLay
     {
         const auto& d = kParams[p];
         const juce::ParameterID id { d.id, 1 };
+        const auto name = juce::String::fromUTF8 (nomDe (p));
         if (d.numChoices == 2 && p == Mono)
         {
-            layout.add (std::make_unique<juce::AudioParameterBool> (id, d.name, d.def > 0.5f));
+            layout.add (std::make_unique<juce::AudioParameterBool> (id, name, d.def > 0.5f));
         }
         else if (d.numChoices > 0)
         {
             juce::StringArray names;
             const char* const* src = (p == Lfo1Shape || p == Lfo2Shape) ? kShapeNames : kRateNames;
             for (int i = 0; i < d.numChoices; ++i) names.add (src[i]);
-            layout.add (std::make_unique<juce::AudioParameterChoice> (id, d.name, names, (int) d.def));
+            layout.add (std::make_unique<juce::AudioParameterChoice> (id, name, names, (int) d.def));
         }
         else
         {
@@ -34,7 +36,7 @@ juce::AudioProcessorValueTreeState::ParameterLayout LimailleProcessor::createLay
                 if (p == EnvAmt) return juce::String ((int) std::round (v * 100.f)) + " %";
                 return juce::String ((int) std::round (v * 100.f));
             });
-            layout.add (std::make_unique<juce::AudioParameterFloat> (id, d.name, range, d.def, attrs));
+            layout.add (std::make_unique<juce::AudioParameterFloat> (id, name, range, d.def, attrs));
         }
     }
     return layout;

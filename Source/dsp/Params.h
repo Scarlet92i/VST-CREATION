@@ -33,7 +33,7 @@ enum ParamId {
 
 struct ParamDef {
     const char* id;
-    const char* name;
+    const char* name;       // nom technique de secours : les noms affichés sont dans Source/Noms.h
     float min, max, def;
     float skew;       // convention JUCE : valeur = min + (max-min) * n^(1/skew)
     int numChoices;   // 0 = continu

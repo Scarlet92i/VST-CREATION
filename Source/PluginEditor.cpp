@@ -1,5 +1,6 @@
 #include "PluginEditor.h"
 #include "dsp/Presets.h"
+#include "Noms.h"
 
 using namespace limaille;
 
@@ -52,15 +53,15 @@ LimailleEditor::LimailleEditor (LimailleProcessor& p) : AudioProcessorEditor (&p
     setLookAndFeel (&look);
 
     sections = {
-        { "CORPS",      { OscLevel, OscShape, Fold, Sub } },
-        { "SPECTRE",    { PartLevel, Inharm, Bright, PartDecay, Drift, Flutter, Spread } },
-        { "MATIERE",    { Noise, Dust, Strike, Comb } },
-        { "MUTATION",   { Ring, RingRatio, Crush, Drive } },
-        { "FILTRE",     { Cutoff, Reso, EnvAmt, FltDecay, Accent } },
-        { "ENVELOPPE",  { Attack, Decay, Sustain, Release } },
-        { "ESPACE / JEU", { BrumeMix, BrumeSize, Glide, Gain, Mono } },
-        { "MODULATION (synchro tempo)", { Lfo1Rate, Lfo1Shape, Lfo1Depth, Lfo2Rate, Lfo2Shape, Lfo2Depth, ChaosRate, ChaosDepth } },
-        { "MACROS LIVE", { Macro1, Macro2, Macro3, Macro4, Macro5, Macro6, Macro7, Macro8 }, true },
+        { juce::String::fromUTF8 (kTitreCorps),      { OscLevel, OscShape, Fold, Sub } },
+        { juce::String::fromUTF8 (kTitreSpectre),    { PartLevel, Inharm, Bright, PartDecay, Drift, Flutter, Spread } },
+        { juce::String::fromUTF8 (kTitreMatiere),    { Noise, Dust, Strike, Comb } },
+        { juce::String::fromUTF8 (kTitreMutation),   { Ring, RingRatio, Crush, Drive } },
+        { juce::String::fromUTF8 (kTitreFiltre),     { Cutoff, Reso, EnvAmt, FltDecay, Accent } },
+        { juce::String::fromUTF8 (kTitreEnveloppe),  { Attack, Decay, Sustain, Release } },
+        { juce::String::fromUTF8 (kTitreEspace), { BrumeMix, BrumeSize, Glide, Gain, Mono } },
+        { juce::String::fromUTF8 (kTitreModulation), { Lfo1Rate, Lfo1Shape, Lfo1Depth, Lfo2Rate, Lfo2Shape, Lfo2Depth, ChaosRate, ChaosDepth } },
+        { juce::String::fromUTF8 (kTitreMacros), { Macro1, Macro2, Macro3, Macro4, Macro5, Macro6, Macro7, Macro8 }, true },
     };
     rows = { { 0, 1, 2 }, { 3, 4, 5, 6 }, { 7 }, { 8 } };
 
@@ -72,7 +73,7 @@ LimailleEditor::LimailleEditor (LimailleProcessor& p) : AudioProcessorEditor (&p
             const auto& d = kParams[id];
             if (id == Mono)
             {
-                c->toggle = std::make_unique<juce::ToggleButton> ("Mono");
+                c->toggle = std::make_unique<juce::ToggleButton> (juce::String::fromUTF8 (nomDe (id)));
                 c->ba = std::make_unique<juce::AudioProcessorValueTreeState::ButtonAttachment> (proc.apvts, d.id, *c->toggle);
             }
             else if (d.numChoices > 0)
@@ -89,10 +90,7 @@ LimailleEditor::LimailleEditor (LimailleProcessor& p) : AudioProcessorEditor (&p
                 c->slider->setPopupDisplayEnabled (false, false, nullptr);
                 c->sa = std::make_unique<juce::AudioProcessorValueTreeState::SliderAttachment> (proc.apvts, d.id, *c->slider);
             }
-            juce::String name (juce::CharPointer_UTF8 (d.name));
-            if (s.big) name = name.fromFirstOccurrenceOf (" ", false, false);
-            if (id == Lfo1Depth) name = "LFO1 prof.";
-            if (id == Lfo2Depth) name = "LFO2 prof.";
+            const auto name = juce::String::fromUTF8 (nomDe (id));
             c->label = std::make_unique<juce::Label> ("", name);
             c->label->setJustificationType (juce::Justification::centred);
             c->label->setFont (juce::FontOptions (s.big ? 13.f : 11.5f, s.big ? juce::Font::bold : juce::Font::plain));
@@ -121,7 +119,7 @@ void LimailleEditor::paint (juce::Graphics& g)
     g.drawText ("LIMAILLE", 20, 8, 300, 40, juce::Justification::centredLeft);
     g.setColour (col::metal);
     g.setFont (juce::FontOptions (12.f));
-    g.drawText ("textures etranges mais jouables", 190, 8, 300, 40, juce::Justification::centredLeft);
+    g.drawText (juce::String::fromUTF8 ("textures étranges mais jouables"), 190, 8, 300, 40, juce::Justification::centredLeft);
 
     for (auto& s : sections)
     {

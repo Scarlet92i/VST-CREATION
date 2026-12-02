@@ -68,6 +68,12 @@ artefact `Limaille-Windows-VST3` à télécharger).
 
 Générer les démos : `cmake --build build --config Release --target render_demos`, puis lancer `render_demos demos`.
 
+## Renommer les potards
+
+Tous les noms affichés (au-dessus des potards, titres des sections, et noms vus par Ableton) sont dans
+**`Source/Noms.h`**. Change le texte entre guillemets, puis recompile. Tes projets et mappings Ableton
+ne cassent pas, car ils utilisent des identifiants internes qui ne changent pas.
+
 ## Live avec Ableton 12/13 et un Launch Control
 
 Tous les paramètres sont automatisables et visibles par Ableton, donc chaque potard se mappe en MIDI.
