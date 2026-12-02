@@ -1,0 +1,37 @@
+name: Compilation
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Configurer
+        run: cmake -B build -G "Visual Studio 17 2022" -A x64
+      - name: Compiler
+        run: cmake --build build --config Release --target Limaille_VST3 Limaille_Standalone
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Limaille-Windows-VST3
+          path: |
+            build/Limaille_artefacts/Release/VST3/Limaille.vst3
+            build/Limaille_artefacts/Release/Standalone/Limaille.exe
+
+  macos:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Configurer
+        run: cmake -B build -G Xcode
+      - name: Compiler
+        run: cmake --build build --config Release --target Limaille_VST3 Limaille_AU
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Limaille-macOS
+          path: |
+            build/Limaille_artefacts/Release/VST3/Limaille.vst3
+            build/Limaille_artefacts/Release/AU/Limaille.component
